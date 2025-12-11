@@ -6,7 +6,7 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mi_grupo_personal.settings')
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'academigestor.settings')
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

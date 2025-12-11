@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Acceso - AcademiGestor{% endblock %}
+{% block content %}
+<main class="container-main">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="mb-2" style="color: var(--color-primary-dark);">Acceso</h2>
+                        <p class="text-muted small">Accede a tu cuenta para gestionar tus tareas académicas</p>
+                    </div>
+
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            <strong>Error:</strong> {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form action="{% url 'acceso' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Nombre de Usuario</label>
+                            <input type="text" 
+                                   name="username" 
+                                   id="username" 
+                                   class="form-control" 
+                                   placeholder="Ingrese su nombre de usuario"
+                                   required
+                                   autofocus>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" 
+                                   name="password" 
+                                   id="password" 
+                                   class="form-control" 
+                                   placeholder="Ingrese su contraseña"
+                                   required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            Acceder
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-muted mb-0 small">
+                            ¿No tienes una cuenta? 
+                            <a href="{% url 'crear_cuenta' %}" style="color: var(--color-primary); text-decoration: none;">
+                                Crea una cuenta aquí
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Nueva Tarea - AcademiGestor{% endblock %}
+{% block content %}
+<main class="container-main">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="mb-2" style="color: var(--color-primary-dark);">Nueva Tarea</h2>
+                        <p class="text-muted small">Complete el formulario para registrar una nueva tarea académica</p>
+                    </div>
+
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            <strong>Error:</strong> {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form action="{% url 'nueva_tarea' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="{{ form.titulo.id_for_label }}" class="form-label">
+                                Título de la Tarea <span class="text-danger">*</span>
+                            </label>
+                            {{ form.titulo }}
+                            {% if form.titulo.errors %}
+                                <div class="text-danger small mt-1">{{ form.titulo.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.descripcion.id_for_label }}" class="form-label">
+                                Descripción
+                            </label>
+                            {{ form.descripcion }}
+                            {% if form.descripcion.errors %}
+                                <div class="text-danger small mt-1">{{ form.descripcion.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                {{ form.importante }}
+                                <label class="form-check-label" for="{{ form.importante.id_for_label }}">
+                                    Marcar como importante
+                                </label>
+                            </div>
+                            {% if form.importante.errors %}
+                                <div class="text-danger small mt-1">{{ form.importante.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'tareas' %}" class="btn btn-secondary me-md-2">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Guardar Tarea
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
