@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Nueva Tarea - AcademiGestor{% endblock %}
+{% block title %}Nueva Actividad - ScholarPlanner{% endblock %}
 {% block content %}
 <main class="container-main">
     <div class="row justify-content-center">
-        <div class="col-lg-7 col-md-9">
+        <div class="col-lg-8 col-md-10">
             <div class="card">
-                <div class="card-body p-4">
-                    <div class="text-center mb-4">
-                        <h2 class="mb-2" style="color: var(--color-primary-dark);">Nueva Tarea</h2>
-                        <p class="text-muted small">Complete el formulario para registrar una nueva tarea académica</p>
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h2 class="mb-3" style="color: var(--primary-blue);">Nueva Actividad Académica</h2>
+                        <p class="text-muted" style="font-size: 1.05rem;">Completa el formulario para registrar una nueva actividad en tu planificador</p>
                     </div>
 
                     {% if error %}
@@ -19,44 +19,45 @@
 
                     <form action="{% url 'nueva_tarea' %}" method="POST">
                         {% csrf_token %}
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label for="{{ form.titulo.id_for_label }}" class="form-label">
-                                Título de la Tarea <span class="text-danger">*</span>
+                                Título de la Actividad <span class="text-danger">*</span>
                             </label>
                             {{ form.titulo }}
                             {% if form.titulo.errors %}
-                                <div class="text-danger small mt-1">{{ form.titulo.errors }}</div>
-                            {% endif %}
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="{{ form.descripcion.id_for_label }}" class="form-label">
-                                Descripción
-                            </label>
-                            {{ form.descripcion }}
-                            {% if form.descripcion.errors %}
-                                <div class="text-danger small mt-1">{{ form.descripcion.errors }}</div>
+                                <div class="text-danger small mt-2">{{ form.titulo.errors }}</div>
                             {% endif %}
                         </div>
 
                         <div class="mb-4">
-                            <div class="form-check">
+                            <label for="{{ form.descripcion.id_for_label }}" class="form-label">
+                                Descripción Detallada
+                            </label>
+                            {{ form.descripcion }}
+                            {% if form.descripcion.errors %}
+                                <div class="text-danger small mt-2">{{ form.descripcion.errors }}</div>
+                            {% endif %}
+                            <small class="text-muted">Proporciona detalles adicionales sobre esta actividad</small>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="form-check p-3" style="background: var(--light-gray); border-radius: 8px;">
                                 {{ form.importante }}
-                                <label class="form-check-label" for="{{ form.importante.id_for_label }}">
-                                    Marcar como importante
+                                <label class="form-check-label ms-2" for="{{ form.importante.id_for_label }}" style="font-weight: 600; cursor: pointer;">
+                                    Marcar como actividad prioritaria
                                 </label>
                             </div>
                             {% if form.importante.errors %}
-                                <div class="text-danger small mt-1">{{ form.importante.errors }}</div>
+                                <div class="text-danger small mt-2">{{ form.importante.errors }}</div>
                             {% endif %}
                         </div>
 
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end pt-3">
                             <a href="{% url 'tareas' %}" class="btn btn-secondary me-md-2">
                                 Cancelar
                             </a>
                             <button type="submit" class="btn btn-primary">
-                                Guardar Tarea
+                                Guardar Actividad
                             </button>
                         </div>
                     </form>
@@ -66,4 +67,3 @@
     </div>
 </main>
 {% endblock %}
-

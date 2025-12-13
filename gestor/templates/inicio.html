@@ -1,76 +1,72 @@
 {% extends 'base.html' %}
-{% block title %}Inicio - AcademiGestor{% endblock %}
+{% block title %}Inicio - ScholarPlanner{% endblock %}
 {% block content %}
 <main class="container-main">
     <section class="card card-body">
         <div class="text-center mb-5">
-            <h1 class="display-4 mb-3" style="color: var(--color-primary-dark);">
-                AcademiGestor
+            <h1 class="display-3 mb-4" style="color: var(--primary-blue);">
+                academigestor
             </h1>
-            <p class="lead text-muted mb-4">
-                Plataforma de Gestión Académica
+            <p class="lead mb-3" style="color: var(--text-secondary); font-size: 1.3rem; font-weight: 400;">
+                Planificador Académico Inteligente
             </p>
-            <p class="text-muted" style="max-width: 600px; margin: 0 auto;">
-                Organiza y gestiona tus tareas académicas de manera eficiente y profesional.
+            <p class="text-muted" style="max-width: 650px; margin: 0 auto; font-size: 1.05rem;">
+                Organiza, gestiona y optimiza tus actividades académicas con una herramienta diseñada para el éxito estudiantil.
             </p>
         </div>
         
         <div class="row g-4 mb-5">
             <div class="col-md-4">
-                <div class="card h-100 border-0" style="background-color: var(--color-gray-light);">
-                    <div class="card-body text-center">
-                        <div class="mb-3" style="font-size: 2.5rem; color: var(--color-primary);">
-                            📚
-                        </div>
-                        <h5 class="card-title">Organización</h5>
-                        <p class="card-text text-muted small">
-                            Mantén todas tus tareas académicas organizadas en un solo lugar.
-                        </p>
+                <div class="feature-card">
+                    <div class="text-center mb-4" style="font-size: 3rem; color: var(--primary-blue);">
+                        📋
                     </div>
+                    <h4 class="text-center mb-3" style="color: var(--text-primary);">Organización Inteligente</h4>
+                    <p class="text-muted text-center" style="line-height: 1.8;">
+                        Mantén todas tus actividades académicas perfectamente organizadas y accesibles desde un solo lugar.
+                    </p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 border-0" style="background-color: var(--color-gray-light);">
-                    <div class="card-body text-center">
-                        <div class="mb-3" style="font-size: 2.5rem; color: var(--color-primary);">
-                            ✓
-                        </div>
-                        <h5 class="card-title">Seguimiento</h5>
-                        <p class="card-text text-muted small">
-                            Realiza un seguimiento completo de tus tareas pendientes y completadas.
-                        </p>
+                <div class="feature-card">
+                    <div class="text-center mb-4" style="font-size: 3rem; color: var(--primary-blue);">
+                        ✅
                     </div>
+                    <h4 class="text-center mb-3" style="color: var(--text-primary);">Seguimiento Completo</h4>
+                    <p class="text-muted text-center" style="line-height: 1.8;">
+                        Monitorea el progreso de tus tareas pendientes y celebra tus logros completados.
+                    </p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 border-0" style="background-color: var(--color-gray-light);">
-                    <div class="card-body text-center">
-                        <div class="mb-3" style="font-size: 2.5rem; color: var(--color-primary);">
-                            🔒
-                        </div>
-                        <h5 class="card-title">Seguridad</h5>
-                        <p class="card-text text-muted small">
-                            Tus tareas están protegidas con autenticación segura.
-                        </p>
+                <div class="feature-card">
+                    <div class="text-center mb-4" style="font-size: 3rem; color: var(--primary-blue);">
+                        🔐
                     </div>
+                    <h4 class="text-center mb-3" style="color: var(--text-primary);">Seguridad Total</h4>
+                    <p class="text-muted text-center" style="line-height: 1.8;">
+                        Tus datos están protegidos con autenticación segura y encriptación avanzada.
+                    </p>
                 </div>
             </div>
         </div>
 
-        <div class="text-center mt-5">
+        <div class="text-center mt-5 pt-4">
             {% if user.is_authenticated %}
+                <h3 class="mb-4" style="color: var(--text-primary);">¡Bienvenido de vuelta!</h3>
                 <a class="btn btn-primary btn-lg me-3" href="{% url 'tareas' %}">
-                    Ver Mis Tareas
+                    Ver Mis Actividades
                 </a>
                 <a class="btn btn-secondary btn-lg" href="{% url 'nueva_tarea' %}">
-                    Crear Nueva Tarea
+                    Crear Nueva Actividad
                 </a>
             {% else %}
-                <p class="mb-4 text-muted">
-                    Inicia sesión o crea una cuenta para comenzar a gestionar tus tareas académicas
+                <h3 class="mb-4" style="color: var(--text-primary);">Comienza tu jornada académica</h3>
+                <p class="text-muted mb-4" style="font-size: 1.05rem;">
+                    Regístrate o inicia sesión para comenzar a planificar tu éxito académico
                 </p>
                 <a class="btn btn-primary btn-lg me-3" href="{% url 'acceso' %}">
-                    Acceso
+                    Ingresar
                 </a>
                 <a class="btn btn-secondary btn-lg" href="{% url 'crear_cuenta' %}">
                     Crear Cuenta

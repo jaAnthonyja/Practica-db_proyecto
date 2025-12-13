@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Crear Cuenta - AcademiGestor{% endblock %}
+{% block title %}Crear Cuenta - ScholarPlanner{% endblock %}
 {% block content %}
 <main class="container-main">
     <div class="row justify-content-center">
-        <div class="col-md-5 col-lg-4">
+        <div class="col-md-6 col-lg-5">
             <div class="card">
-                <div class="card-body p-4">
-                    <div class="text-center mb-4">
-                        <h2 class="mb-2" style="color: var(--color-primary-dark);">Crear Cuenta</h2>
-                        <p class="text-muted small">Regístrate para comenzar a gestionar tus tareas académicas</p>
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h2 class="mb-3" style="color: var(--primary-blue);">Crear Nueva Cuenta</h2>
+                        <p class="text-muted" style="font-size: 1.05rem;">Regístrate para comenzar a planificar tu éxito académico</p>
                     </div>
 
                     {% if error %}
@@ -19,17 +19,18 @@
 
                     <form action="{% url 'crear_cuenta' %}" method="POST">
                         {% csrf_token %}
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label for="username" class="form-label">Nombre de Usuario</label>
                             <input type="text" 
                                    name="username" 
                                    id="username" 
                                    class="form-control" 
-                                   placeholder="Elija un nombre de usuario"
+                                   placeholder="Elija un nombre de usuario único"
                                    required
                                    autofocus>
+                            <small class="text-muted">Este será tu identificador en la plataforma</small>
                         </div>
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label for="password1" class="form-label">Contraseña</label>
                             <input type="password" 
                                    name="password1" 
@@ -37,8 +38,9 @@
                                    class="form-control" 
                                    placeholder="Cree una contraseña segura"
                                    required>
+                            <small class="text-muted">Mínimo 8 caracteres, recomendamos usar mayúsculas, números y símbolos</small>
                         </div>
-                        <div class="mb-4">
+                        <div class="mb-5">
                             <label for="password2" class="form-label">Confirmar Contraseña</label>
                             <input type="password" 
                                    name="password2" 
@@ -47,16 +49,16 @@
                                    placeholder="Confirme su contraseña"
                                    required>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                        <button type="submit" class="btn btn-primary w-100 mb-4" style="padding: 0.9rem;">
                             Crear Cuenta
                         </button>
                     </form>
 
-                    <div class="text-center mt-4">
-                        <p class="text-muted mb-0 small">
+                    <div class="text-center">
+                        <p class="text-muted mb-0" style="font-size: 0.95rem;">
                             ¿Ya tienes una cuenta? 
-                            <a href="{% url 'acceso' %}" style="color: var(--color-primary); text-decoration: none;">
-                                Accede aquí
+                            <a href="{% url 'acceso' %}" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">
+                                Ingresa aquí
                             </a>
                         </p>
                     </div>
@@ -66,4 +68,3 @@
     </div>
 </main>
 {% endblock %}
-

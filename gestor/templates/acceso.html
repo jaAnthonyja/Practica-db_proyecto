@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Acceso - AcademiGestor{% endblock %}
+{% block title %}Ingresar - ScholarPlanner{% endblock %}
 {% block content %}
 <main class="container-main">
     <div class="row justify-content-center">
-        <div class="col-md-5 col-lg-4">
+        <div class="col-md-6 col-lg-5">
             <div class="card">
-                <div class="card-body p-4">
-                    <div class="text-center mb-4">
-                        <h2 class="mb-2" style="color: var(--color-primary-dark);">Acceso</h2>
-                        <p class="text-muted small">Accede a tu cuenta para gestionar tus tareas académicas</p>
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h2 class="mb-3" style="color: var(--primary-blue);">Ingresar a ScholarPlanner</h2>
+                        <p class="text-muted" style="font-size: 1.05rem;">Accede a tu cuenta para gestionar tus actividades académicas</p>
                     </div>
 
                     {% if error %}
@@ -19,7 +19,7 @@
 
                     <form action="{% url 'acceso' %}" method="POST">
                         {% csrf_token %}
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label for="username" class="form-label">Nombre de Usuario</label>
                             <input type="text" 
                                    name="username" 
@@ -29,7 +29,7 @@
                                    required
                                    autofocus>
                         </div>
-                        <div class="mb-4">
+                        <div class="mb-5">
                             <label for="password" class="form-label">Contraseña</label>
                             <input type="password" 
                                    name="password" 
@@ -38,16 +38,16 @@
                                    placeholder="Ingrese su contraseña"
                                    required>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 mb-3">
-                            Acceder
+                        <button type="submit" class="btn btn-primary w-100 mb-4" style="padding: 0.9rem;">
+                            Ingresar
                         </button>
                     </form>
 
-                    <div class="text-center mt-4">
-                        <p class="text-muted mb-0 small">
+                    <div class="text-center">
+                        <p class="text-muted mb-0" style="font-size: 0.95rem;">
                             ¿No tienes una cuenta? 
-                            <a href="{% url 'crear_cuenta' %}" style="color: var(--color-primary); text-decoration: none;">
-                                Crea una cuenta aquí
+                            <a href="{% url 'crear_cuenta' %}" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">
+                                Regístrate aquí
                             </a>
                         </p>
                     </div>
@@ -57,4 +57,3 @@
     </div>
 </main>
 {% endblock %}
-

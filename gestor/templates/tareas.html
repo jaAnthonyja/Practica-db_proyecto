@@ -1,51 +1,56 @@
 {% extends 'base.html' %}
-{% block title %}{{ tipo_pagina }} - AcademiGestor{% endblock %}
+{% block title %}{{ tipo_pagina }} - ScholarPlanner{% endblock %}
 {% block content %}
 <main class="container-main">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="display-5" style="color: var(--color-primary-dark);">
-            {{ tipo_pagina }}
-        </h1>
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="display-5 mb-2" style="color: var(--primary-blue);">
+                {{ tipo_pagina }}
+            </h1>
+            <p class="text-muted mb-0">Gestiona y organiza tus actividades académicas</p>
+        </div>
         {% if tipo_pagina == 'Tareas Pendientes' %}
             <a href="{% url 'nueva_tarea' %}" class="btn btn-primary">
-                + Nueva Tarea
+                <strong>+</strong> Nueva Actividad
             </a>
         {% endif %}
     </div>
 
     {% if tareas %}
         <div class="row">
-            <div class="col-lg-10 offset-lg-1">
+            <div class="col-lg-11 offset-lg-0">
                 <div class="list-group">
                     {% for tarea in tareas %}
                         <a href="{% url 'detalle_tarea' tarea.id %}" class="list-group-item list-group-item-action">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
                                 <div class="flex-grow-1">
                                     {% if tarea.importante %}
-                                        <h5 class="mb-2">
-                                            <span class="badge" style="background-color: var(--color-primary-light); color: var(--color-primary-dark); margin-right: 0.5rem;">Importante</span>
-                                            <span style="color: var(--color-text); font-weight: 600;">{{ tarea.titulo }}</span>
-                                        </h5>
+                                        <div class="mb-2">
+                                            <span class="badge" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%); color: var(--white); margin-right: 0.75rem;">
+                                                ⭐ Importante
+                                            </span>
+                                            <h5 class="d-inline" style="color: var(--text-primary); font-weight: 700;">{{ tarea.titulo }}</h5>
+                                        </div>
                                     {% else %}
-                                        <h5 class="mb-2" style="color: var(--color-text); font-weight: 600;">{{ tarea.titulo }}</h5>
+                                        <h5 class="mb-2" style="color: var(--text-primary); font-weight: 700;">{{ tarea.titulo }}</h5>
                                     {% endif %}
                                 </div>
-                                <small class="text-muted">{{ tarea.creada|date:"d/m/Y H:i" }}</small>
+                                <small class="text-muted" style="font-weight: 500;">{{ tarea.creada|date:"d/m/Y H:i" }}</small>
                             </div>
                             
                             {% if tarea.descripcion %}
-                                <p class="mb-2 text-muted small">{{ tarea.descripcion|truncatewords:20 }}</p>
+                                <p class="mb-3 text-muted" style="line-height: 1.7;">{{ tarea.descripcion|truncatewords:25 }}</p>
                             {% else %}
-                                <p class="mb-2 text-muted small fst-italic">Sin descripción</p>
+                                <p class="mb-3 text-muted fst-italic">Sin descripción adicional</p>
                             {% endif %}
 
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <small class="text-muted">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted" style="font-weight: 500;">
                                     <strong>Usuario:</strong> {{ tarea.usuario.username }}
                                 </small>
                                 {% if tarea.fecha_completada %}
-                                    <small class="text-success">
-                                        <strong>Completada:</strong> {{ tarea.fecha_completada|date:"d/m/Y H:i" }}
+                                    <small class="text-success" style="font-weight: 600;">
+                                        ✓ Completada: {{ tarea.fecha_completada|date:"d/m/Y H:i" }}
                                     </small>
                                 {% endif %}
                             </div>
@@ -56,27 +61,27 @@
         </div>
     {% else %}
         <div class="row">
-            <div class="col-lg-6 offset-lg-3">
+            <div class="col-lg-7 offset-lg-2">
                 <div class="card text-center">
                     <div class="card-body py-5">
-                        <div style="font-size: 3.5rem; color: var(--color-gray-dark); margin-bottom: 1rem;">
+                        <div style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 1.5rem;">
                             📝
                         </div>
-                        <h4 class="text-muted mb-3">No hay tareas registradas</h4>
-                        <p class="text-muted mb-4 small">
+                        <h3 class="mb-3" style="color: var(--text-primary);">No hay actividades registradas</h3>
+                        <p class="text-muted mb-4" style="font-size: 1.05rem; line-height: 1.8;">
                             {% if tipo_pagina == 'Tareas Pendientes' %}
-                                Comienza creando tu primera tarea académica
+                                Comienza tu planificación académica creando tu primera actividad
                             {% else %}
-                                Aún no has completado ninguna tarea
+                                Aún no has completado ninguna actividad. ¡Sigue adelante!
                             {% endif %}
                         </p>
                         {% if tipo_pagina == 'Tareas Pendientes' %}
-                            <a href="{% url 'nueva_tarea' %}" class="btn btn-primary">
-                                Crear Primera Tarea
+                            <a href="{% url 'nueva_tarea' %}" class="btn btn-primary btn-lg">
+                                Crear Primera Actividad
                             </a>
                         {% else %}
-                            <a href="{% url 'tareas' %}" class="btn btn-secondary">
-                                Ver Tareas Pendientes
+                            <a href="{% url 'tareas' %}" class="btn btn-secondary btn-lg">
+                                Ver Actividades Pendientes
                             </a>
                         {% endif %}
                     </div>
@@ -86,4 +91,3 @@
     {% endif %}
 </main>
 {% endblock %}
-

@@ -1,9 +1,10 @@
 services:
   - type: web
-    name: ti-quiero-ti
+    name: academigestor
+
     env: python
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "gunicorn mi_grupo_personal.wsgi:application"
+    startCommand: "gunicorn academigestor.wsgi:application"
     runtime: python
     pythonVersion: 3.13.4
     plan: free
